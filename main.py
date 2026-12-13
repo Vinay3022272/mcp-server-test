@@ -2,7 +2,10 @@ from fastmcp import FastMCP
 import os
 import sys
 import aiosqlite  # Changed: sqlite3 → aiosqlite
-DB_PATH = os.path.join(os.path.dirname(__file__), "expenses.db")
+import tempfile
+
+TEMP_DIR = tempfile.gettempdir()
+DB_PATH = os.path.join(TEMP_DIR, "expenses.db")
 CATEGORIES_PATH = os.path.join(os.path.dirname(__file__), "categories.json")
 
 print(f"Database path: {DB_PATH}", file=sys.stderr)
